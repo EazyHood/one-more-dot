@@ -8,7 +8,17 @@ Tin A has four red dots and two blue ones. Tin B has three red and two blue. Whi
 
 **The learner designs the next question.** Add just one dot so that counting reds, comparing differences and comparing chances give three different answers. Predict each vote before checking. A pair of grids reveals the margin. Two drink recipes test whether the idea carries over.
 
-## In a classroom
+## Print and teach
+
+[Six pages in English](one-more-dot.en.pdf) · [Seis páginas en español](one-more-dot.es.pdf) · [Download the offline classroom kit](https://github.com/EazyHood/one-more-dot/releases/latest/download/one-more-dot-classroom.zip)
+
+Print single-sided on Letter or use “Fit” for A4. Keep page 1 for the teacher. Give each pair **either** page 2, where they choose the change, **or** page 3, where you give them the change. Fold the lower section back until both partners make their first choice. Keep page 4 out of sight until they have tried the puzzle.
+
+On page 4 all four strips have the same length. Shade a group for each red dot. Use the thin marks to see the size of the lead. Then ask each learner to explain both comparisons on page 5. Cut page 6 into two identical slips for the next day. No device or color printer is required.
+
+En español, imprime a una cara en carta o usa «Ajustar» en A4. Reserva la página 1 para el docente. Entrega a cada pareja la página 2 o la 3 y, después de la predicción, la 4. La página 5 es individual. Corta la 6 por la mitad para el día siguiente.
+
+## On screen
 
 1. Open the [lesson](https://eazyhood.github.io/one-more-dot/) in a current browser. For an offline copy, download [one-more-dot.html](https://github.com/EazyHood/one-more-dot/releases/latest/download/one-more-dot.html) and open the file directly. There is no build, server, tracking or sign-in.
 2. Allow about ten minutes after learners have worked with equivalent fractions. Use one device per pair, or choose **Classroom sheets** for the printable student challenge, supplied example and next-day check.
@@ -23,4 +33,4 @@ Run `node --test lesson.test.cjs` with Node.js 20 or newer. The tests read the i
 
 ## Build notes
 
-Created for [ConstructEd 2026](https://constructed-2026.devpost.com/). OpenAI Codex was used for lesson design, original SVG artwork, software, copy and tests. All logic runs on the device without an AI service. Sources and limitations appear in the teaching notes.
+Created for [ConstructEd 2026](https://constructed-2026.devpost.com/). EazyHood set the brief and authorized publication. OpenAI Codex developed the lesson, SVG artwork, materials, software, copy and tests. It also operated the browser. All logic runs on the device without an AI service. Sources and limitations appear in the teaching notes.

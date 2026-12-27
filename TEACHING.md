@@ -41,14 +41,20 @@ In an early version, moving the extra dot carried old predictions into the new c
 
 One HTML file works offline in English and Spanish. The dots have distinct markings and the controls work by keyboard. The teacher guide includes three printable sheets for classes without devices, plus a scoring guide. No sign-in is needed.
 
+## What stays the same on paper?
+
+On page 4 of the print set in [English](one-more-dot.en.pdf) or [Spanish](one-more-dot.es.pdf), learners shade equal-length strips. B fills 18 of 30 parts at first and 21 of 35 after the change. Its shaded length stays the same. What happened to the length for A if nobody took away a red dot?
+
 ## How to test whether it helps
 
-For a first pilot, randomly assign each pair a printed **Student challenge** or **Given example** sheet. Pairs in the first group design the change. The others receive it. Give both groups equal time, the same grid demonstration and the same drink questions. Collect explanations individually. Use the **Next-day question** sheet for both groups. Before feedback the next day, ask which box offers better odds, five winning tickets among eight or seven among twelve. Five eighths wins by one part in 24.
+Randomly assign each pair **Partner challenge** (page 2) or **Given example** (page 3) in the print set. One group chooses the extra dot. The other is told to add blue to A. Keep time equal. Record any hints by pair and hand out the same strip test (page 4) after four minutes, even if the puzzle is unfinished.
 
-Score the choice separately. Give a reason 0 for counts or differences alone, 1 for considering both totals without a valid comparison, and 2 for a justified comparison through equivalent groups, a common unit or a correct drawing. Track missing or unclear reasons separately. Have a second teacher score a sample without knowing the version.
+Ask each learner to answer both drink questions (page 5) before feedback. These are the common immediate tasks. The votes on different changes cannot tell us which group learned more. On the next day, give everyone one slip from page 6 without hints. Which box gives the greater chance of a prize, five winning tickets in eight or seven in twelve? Five eighths wins by one part in 24.
 
-The main outcome is the proportion of all assigned learners who choose correctly **and** justify the new comparison at level 2 the next day. Report raw counts, missing responses and use of hints by version. If the puzzle improves immediate votes alone, revise the transfer questions before expanding. No classroom results are claimed.
+Score the choice separately. Give a reason 0 for counts or differences alone, 1 for considering both totals without a valid comparison, and 2 for a justified comparison through equivalent groups, a common unit or a correct drawing. Track missing or unclear reasons separately. Assign random pair codes and keep the code-to-version key separate. Have another teacher score a sample without knowing the version.
+
+The main outcome is the proportion of all assigned learners who choose correctly **and** justify the new comparison at level 2 the next day. Report raw counts, missing responses and use of hints by version. If the design group does better only on the drinks, revise the transfer questions before expanding. No classroom results are claimed.
 
 ## Tools and authorship
 
-OpenAI Codex developed the lesson, wrote and tested its HTML, CSS, JavaScript and original SVG illustrations, and drafted this write-up. The lesson runs without an AI model.
+EazyHood set the brief and authorized publication. OpenAI Codex developed the specific idea, lesson, HTML, CSS, JavaScript, SVG illustrations, print set, tests and write-up. It also operated the browser for testing, publication and submission. No AI model is needed to use the lesson.
