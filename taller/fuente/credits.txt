@@ -1,0 +1,6 @@
+One More Dot • Crea un reto / Make a challenge • 1.0.0
+An optional extension for One More Dot by EazyHood, December 2026.
+EazyHood defined the brief and the quality goals. OpenAI Codex designed this extension, wrote and tested the code, drew the SVG artwork and prepared the lessons and check sheets.
+No online model runs in class. No student data is requested or uploaded. Typed text stays on this screen until you change challenges, hand it over, reload or close. Printed and saved copies can contain anything you type.
+
+Fonts bundled unchanged from @fontsource-variable/hanken-grotesk and @fontsource-variable/bricolage-grotesque version 6.0.0 retain their own notices and SIL Open Font License.

@@ -1,0 +1,28 @@
+One More Dot    1.1.0
+https://eazyhood.github.io/one-more-dot/
+
+Open one-more-dot.html directly in a browser, even without internet.
+Choose a tin and explain your choice. Try to make the three rules disagree
+by adding one dot. Give reasons for both drink choices. View lesson record
+shows the first and last checked predictions. Print before closing or
+restarting if you need the record. Avoid names or personal details.
+
+For a paper lesson, open one-more-dot.en.pdf. Print single-sided on Letter
+or use Fit on A4. Keep page 1 with the teacher. Each pair gets page 2 OR 3.
+Use page 4 after the four-minute challenge. Page 5 is for individual work.
+Cut page 6 in half for the next day. TEACHING.md explains the pilot plan
+and sources in English. No classroom trial is claimed.
+
+En español
+Abre one-more-dot.html en el navegador y pulsa ES. Funciona sin internet.
+Elige una lata y explica tu decisión. Añade una sola ficha para separar
+los tres votos. Justifica las dos mezclas. En Ver mi registro puedes
+comparar el primer intento comprobado con el último. Imprime el registro
+antes de reiniciar o cerrar si deseas conservarlo. Evita datos personales.
+
+Para trabajar con papel, abre one-more-dot.es.pdf. Imprime a una cara
+en carta o ajusta a A4. La página 1 es para el docente. Cada pareja recibe
+la página 2 o la 3. Tras el reto de cuatro minutos, reparte la página 4.
+La página 5 es individual. Corta la 6 por la mitad para el día siguiente.
+
+https://github.com/EazyHood/one-more-dot

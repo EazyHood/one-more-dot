@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A printable, bilingual lesson in proportional reasoning. Predict, change one dot and test the idea again.">
+<title>One More Dot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23dd4026'/%3E%3Ccircle cx='32' cy='32' r='8' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f8f6ed;--paper:#fffef9;--ink:#162431;--muted:#495663;--line:#cbcfc8;--cut:#858e91;--primary:#193abe;--tag:#e7eaff;--shadow:#132573;--red:#ba291d;--warn:#91301d;--hint:#fff0db;--green:#145b49;--mint:#deeee3;--ring:#9129aa;--table:#183eb0;--chalk:#f6f8ff;--cream:#ffedaf;--ease:cubic-bezier(.19,.72,.19,1);--radius:12px;--space:clamp(16px,3.6vw,58px);font:normal 17px/1.48 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+html{min-width:0;-webkit-text-size-adjust:100%}
+body,p,h1,h2,h3,fieldset,figure,dl,dd{margin:0}
+body{min-height:100dvh}
+p{max-width:65ch}
+button,input,textarea{font:inherit;color:inherit}
+button,label.pick{min-height:46px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;padding:9px 13px;line-height:1.3;font-weight:650;display:inline-flex;gap:9px;align-items:center;justify-content:center;border-radius:10px}
+button:disabled{cursor:default}
+svg{display:block;flex-shrink:0;max-width:100%;overflow:visible}
+svg.ico{width:20px;height:20px}
+p+p{margin-top:9px}
+h1,h2,h3,.word,.voteVal{font-family:"Segoe UI",Arial,sans-serif;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(34px,3.3vw,53px);font-weight:760;letter-spacing:-.047em}
+h2{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.035em}
+h3{font-size:1.08rem;letter-spacing:-.016em;line-height:1.24}
+strong,b{font-weight:720}
+:focus-visible,.pick:has(:focus-visible){outline:3px solid var(--ring);outline-offset:4px}
+h1:focus,h2:focus,.focuspoint:focus{outline:none}
+::selection{background:#ffdc79;color:#112135}
+main,header,body>footer{width:min(100% - var(--space) * 2,1340px);margin-inline:auto}
+header,body>footer,.row,.nav,.legend,.actions,.heading,.titlebar,.cap,.tinname,.ruleset,.infobar,.vrow{display:flex;gap:12px;align-items:center}
+header,body>footer,.heading,.cap,.titlebar,.infobar,.vrow{justify-content:space-between}
+header{min-height:90px;border-bottom:1px solid var(--line);padding:14px 0}
+.word{display:inline-flex;align-items:center;gap:12px;font-size:clamp(23px,2.05vw,31px);font-weight:850;letter-spacing:-.065em;white-space:nowrap}
+.word svg{width:49px;overflow:visible}
+.nav{gap:6px;font-size:.91rem;flex-wrap:wrap;justify-content:flex-end}
+.nav button{min-width:44px}
+.nav button+button{border-left:1px solid var(--line);border-radius:0}
+.wide{display:flex;align-items:center;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:0 clamp(29px,4.8vw,78px);grid-template-rows:auto 1fr;align-items:start;padding-block:clamp(28px,5.4vh,62px)}
+#intro{grid-column:2;grid-row:1;min-width:0}#question{grid-column:2;grid-row:2;min-width:0}
+#board{grid-column:1;grid-row:1 / 3;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.stage{display:flex;gap:13px;align-items:center;margin-bottom:20px;justify-content:space-between;color:var(--primary);font-weight:700;font-size:.89rem}
+.steps{display:flex;gap:5px;width:28%;min-width:86px}
+.steps i{height:5px;border-radius:12px;background:var(--line);flex:1}
+.steps i.done{background:var(--primary)}
+.lead{margin-top:15px;color:var(--muted);font-size:1.04rem;line-height:1.49}
+#controls{margin-top:25px;display:grid;gap:22px;min-width:0}
+#controls:empty{margin:0}
+.actions{flex-wrap:wrap;gap:11px;margin-top:25px}
+.action{background:var(--primary);color:white;padding:14px 21px;min-height:52px;letter-spacing:-.013em;box-shadow:0 3px var(--shadow)}
+.action .ico{margin-left:auto}
+.action:disabled{opacity:.58;box-shadow:none}
+.linebtn{border:1px solid var(--cut);background:var(--paper)}
+.textbtn{color:var(--primary);padding-inline:6px}
+.hint,.meta,.fine,.quiet{font-size:.875rem;line-height:1.4;color:var(--muted)}
+fieldset,legend{border:0;padding:0;min-width:0}
+legend,.label{font-weight:700;line-height:1.25;margin-bottom:11px;display:block;font-size:1rem}
+.options{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;border:1px solid var(--cut);background:var(--paper);border-radius:11px;padding:11px 9px;font-weight:650;text-align:center}
+.pick input,.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0}
+.pick:has(:checked){border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--tag);color:var(--primary)}
+.pick .mark{width:16px;height:16px;border:1.5px solid var(--cut);border-radius:100%;flex:none}
+.pick:has(:checked) .mark{border:5px solid var(--primary);background:var(--paper)}
+textarea{background:var(--paper);display:block;resize:vertical;padding:12px 15px;width:100%;max-width:100%;border:1px solid var(--cut);border-radius:var(--radius);min-height:81px;line-height:1.42}
+textarea::placeholder{opacity:1;color:var(--muted)}
+.skip{display:flex;min-height:44px;align-items:center;gap:9px;font-size:.91rem;cursor:pointer;width:fit-content}
+.skip input{accent-color:var(--primary);width:18px;height:18px;margin:0}
+.fieldnote{margin-top:7px;font-size:.83rem;line-height:1.4;color:var(--muted)}
+#notice{color:var(--warn);font-weight:620;margin-top:14px;line-height:1.42}
+#notice:empty{display:none}
+.table{border-radius:22px;background-color:var(--table);background-image:radial-gradient(ellipse at 50% 22%,#487cf348,transparent 65%),linear-gradient(146deg,#2848c0,#1b3eaf 57%,#183492);color:var(--chalk);position:relative;isolation:isolate;padding:clamp(21px,2.6vw,37px);box-shadow:inset 0 1px #6781ef,inset 0 -5px 0 #122e85;overflow:hidden;min-height:clamp(465px,64vh,642px);display:flex;justify-content:space-between;flex-direction:column;gap:26px;flex:1}
+.table:before,.table:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.table:before{inset:0;background-image:radial-gradient(#ffffff2b .84px,transparent .9px);background-size:15px 15px;mask-image:linear-gradient(90deg,#000a,transparent 60%,#000a)}
+.table:after{inset:10px;border:1px solid #d6ebff40;border-radius:14px}
+.table button:focus-visible{outline-color:#ffdd69}
+.legend{font-size:.9rem;line-height:1.33;font-weight:650;justify-content:center;flex-wrap:wrap;gap:10px 24px}
+.legend .row,.counter{gap:8px}
+.coin,.mini{display:inline-block;flex:none;border-radius:100%;box-sizing:border-box}
+.coin{width:22px;height:22px;box-shadow:0 2px 2px #0019426b;border:1.5px solid #fff7da}
+.red{background:radial-gradient(circle,#fff4cf 0 20%,transparent 21%),#df3924}
+.blue{background:repeating-linear-gradient(-48deg,#093aa7 0 4px,#e7f1ff 4px 6px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,1.6vw,22px);align-items:start}
+.tin{min-width:0;position:relative;text-align:center}
+.tin svg.model{width:100%;display:block;margin:0 auto;filter:drop-shadow(0 13px 7px #071b674a)}
+.tinname{justify-content:center;font-size:1.23rem;font-weight:740;letter-spacing:-.035em}
+.caption{display:flex;align-items:center;justify-content:center;gap:7px 15px;flex-wrap:wrap;margin:6px auto 0;line-height:1.28;font-size:.96rem}
+.caption span{display:inline-flex;align-items:center;gap:6px}
+.caption b{font-size:1.21em}
+.legend .coin,.caption .coin{width:1.18em;height:1.18em}
+.baseline{min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;font-size:.92rem;line-height:1.36;font-weight:520}
+.baseline strong{font-weight:730}
+.baseline:empty{display:none}
+.mininote{display:block;text-align:center;font-size:.86rem;line-height:1.4}
+.tin .chip{text-align:center;min-height:1.45rem;color:var(--cream);font-weight:700;font-size:.87rem;margin-top:7px}
+.dock{display:grid;grid-template-columns:1fr 1fr;margin:13px auto 0;max-width:278px;gap:9px}
+.dock button,.replay button{background:#112e85;color:var(--chalk);border:1px solid #9cb6ff;font-size:.93rem;gap:5px;font-weight:650;padding:9px 6px}
+.dock .coin{width:18px;height:18px}
+.dock button[aria-pressed="true"],.replay button[aria-pressed="true"]{background:var(--cream);color:#172846;border-color:var(--cream)}
+.row.wrap{flex-wrap:wrap}
+.yourpick{color:var(--primary);font-weight:680}
+.inset{padding:14px 17px;border-radius:var(--radius);background:var(--tag);line-height:1.45;font-size:.95rem}
+.inset.success{background:var(--mint);color:var(--green)}
+.inset.advice{background:var(--hint);color:var(--warn)}
+.rulegrid{display:grid;gap:4px}
+.vote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.vote:first-child{padding-top:0}
+.vote h3,.vote .name{display:block;font-size:1rem;line-height:1.31;font-weight:700}
+.vote .meta{display:block;margin-top:3px}
+.votes{gap:8px}fieldset:disabled .pick{cursor:default;background:transparent;border-color:var(--line);color:var(--muted)}
+.votes .pick{padding:8px;min-width:48px;min-height:46px;font-size:1rem}
+.votes .mark{display:none}
+.votes .pick:has(:checked){background:var(--primary);color:white}
+.badge{min-width:50px;font-size:1.28rem;font-weight:800;color:var(--primary);background:var(--tag);padding:6px 10px;text-align:center;border-radius:9px;line-height:1.3}
+.replay{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.replay button{min-width:109px;padding-inline:15px}
+.grids{display:grid;gap:22px}
+.common{max-width:470px;width:100%;margin:auto;display:grid;gap:9px}
+.common .vrow{font-size:1rem;font-weight:680}
+.math{font-family:Consolas,monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}
+.cells i{aspect-ratio:1.64;border-radius:4px;border:1px solid #f4f1eb;position:relative}
+.cells i.extra{outline:3px solid #ffe275;outline-offset:-2px;z-index:1}
+.proof .common .cells[style="--cols:21"] i{aspect-ratio:.9}.cells .red{background:radial-gradient(circle,#fff1c7 0 13%,transparent 14%),#ea3d23}
+.cells .blue{background:repeating-linear-gradient(-48deg,#133996 0 5px,#a7c4ff 5px 7px)}
+.table.proof{gap:20px}
+.proof .baseline{font-size:.98rem;color:var(--cream);font-weight:670}
+.recap{display:grid;gap:15px}
+.recap .block{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.recap p{font-size:.95rem;line-height:1.43}
+.recap h3{margin-bottom:6px}
+.outcome{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--green);margin:4px 0}
+.outcome.rethink{color:var(--warn)}
+body>footer{border-top:1px solid var(--line);padding:15px 0 22px;font-size:.85rem;color:var(--muted)}
+body>footer .row{gap:7px}
+dialog{max-width:min(684px,100% - 30px);width:100%;position:fixed;max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 24px 80px #00194324;overscroll-behavior:contain}
+dialog::backdrop{background:#0c1e3c9c}
+body:has(dialog[open]){overflow:hidden}
+.titlebar{position:sticky;inset-block-start:0;z-index:1;border-bottom:1px solid var(--line);background:var(--paper);padding:16px 25px}
+.titlebar button{min-width:46px;flex-shrink:0}
+.dcontent{padding:24px 28px 29px}
+.dcontent h3{margin:23px 0 9px}
+.dcontent h3:first-child{margin-top:0}
+.dcontent ol{padding-left:21px}
+.dcontent li{margin-block:9px}
+.dcontent details{margin-top:18px;border-block:1px solid var(--line)}
+summary{font-weight:660;cursor:pointer;padding:12px 0;min-height:48px}
+.dcontent details p{margin-bottom:12px}
+.written{overflow-wrap:anywhere;white-space:pre-wrap;font-family:Georgia,serif;font-size:1.02rem;font-style:italic;padding:6px 0 4px}
+#paperOnly{display:none}
+.sheets{display:grid;gap:12px;margin-top:20px}
+.sheets button{text-align:left;justify-content:space-between;padding:14px 17px}
+.sheets small{display:block;margin-top:4px;font-weight:450;color:var(--muted);font-size:.88rem}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.preview{background:white;color:#172435;font-size:.91rem;padding:clamp(10px,2.6vw,25px);border:1px solid #b6babc;border-radius:4px;line-height:1.4}
+.preview h2{font-size:1.27rem;margin:0 0 18px}
+.preview h3{font-size:1rem}
+.preview .writein{height:1.7em;border-bottom:1px solid #bdc2c7}
+.preview th,.preview td{border-bottom:1px solid #a9b4ba}
+.preview table{width:100%;overflow-wrap:anywhere}
+
+.dcontent table{width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.4;margin:12px auto}
+.dcontent th,.dcontent td{text-align:left;padding:6px 7px 6px 0;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dcontent article+article{margin-top:20px}
+.dcontent article:last-of-type{margin-bottom:15px}
+.dcontent table th{font-weight:680}
+@media(max-width:470px){.dcontent table{font-size:.8rem;table-layout:fixed}.dcontent table th:first-child{width:18%}.dcontent table th:nth-child(2){width:25%}}
+
+
+@media(hover:hover){
+ button:not(:disabled):hover,.pick:hover{background:var(--tag);color:var(--primary)}
+ button.action:not(:disabled):hover{background:#112fa5;color:white}
+ .dock button:hover,.replay button:hover{background:#e3eaff;color:#102984}
+ button.action:active{transform:translateY(2px);box-shadow:none}
+ .table button[aria-pressed=true]:hover{background:var(--cream);color:#172846}
+}
+@media(prefers-reduced-motion:no-preference){
+ button,.pick{transition:background-color .14s ease,color .14s ease,border-color .14s ease,transform .14s var(--ease),box-shadow .14s ease}
+ .fall{transform-box:fill-box;transform-origin:center;animation:drop .36s var(--ease)}
+ @keyframes drop{0%{opacity:0;transform:translateY(-66px) scale(1.16) rotate(-16deg)}60%{opacity:1;transform:translateY(1px) scale(.98)}82%{transform:translateY(-3px) scale(1.01)}100%{transform:none}}
+ .cells i.extra{animation:signal .4s var(--ease)}
+ @keyframes signal{from{transform:scale(.9);opacity:.45}to{transform:none;opacity:1}}
+ dialog[open]{animation:open .17s var(--ease)}
+ @keyframes open{from{transform:translateY(7px);opacity:.12}}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:#111a24;--ink:#f1f5ff;--paper:#1d2935;--muted:#bdc7cf;--line:#425566;--cut:#7a8d9e;--primary:#aec5ff;--tag:#263c60;--ring:#ffdc6b;--warn:#ffd19b;--green:#aeedce;--mint:#163e34;--hint:#442b16}
+ button.action,.votes .pick:has(:checked){color:#0b2052}
+ .action{box-shadow:0 3px #5775bb}
+}
+@media(max-width:1130px){
+ :root{font-size:16px;--space:clamp(19px,3vw,34px)}
+ main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 30px}
+ .table{padding:25px 20px}
+ .caption{gap:8px}
+ .vote{gap:8px}
+ .votes .pick{min-width:44px}
+ .dock{gap:7px}
+}
+@media(max-width:950px){
+ header{min-height:73px;padding:10px 0}
+ main{gap:0 25px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .nav{gap:5px}
+ .table{gap:21px;min-height:420px;flex:0 1 auto}
+ .caption{font-size:.87rem}
+ .vote .name{font-size:.96rem}
+ .votes{gap:6px}
+ .votes .pick{min-width:43px}
+ .mark{display:none}
+ .dock button{flex-direction:column;gap:6px;padding:7px 4px}
+ .dock{gap:8px}
+ .cells i{aspect-ratio:1.17}
+ .pair{gap:12px}
+ .stage{margin-bottom:14px}
+ h1{font-size:clamp(30px,3.85vw,40px)}
+ .nav button{padding-inline:10px}
+ .word svg{width:39px}
+}
+@media(max-width:790px){
+ :root{--space:clamp(15px,4vw,34px)}
+ main,header,body>footer{max-width:620px}
+ main{display:flex;flex-direction:column;padding:21px 0 22px;gap:0}
+ #question{display:contents}
+ #intro{order:1}
+ #board{order:2;margin-top:18px}
+ #controls{order:3;margin-top:19px;gap:19px}
+ #notice{order:4}
+ .actions{order:5;margin-top:18px}
+ .table{min-height:0;gap:15px;padding:21px clamp(15px,4vw,32px);border-radius:17px}
+ .table:after{inset:7px;border-radius:12px}
+ .legend{font-size:.9rem}
+ .tin svg.model{max-width:205px}
+ .tinname{font-size:1.09rem}
+ .caption{font-size:.98rem;margin-top:2px;gap:6px 12px}
+ .lead{margin-top:9px;font-size:1rem}
+ .stage{margin-bottom:12px}
+ .dock button{flex-direction:row;padding:7px 5px}
+ .table.proof{gap:15px}
+ .grids{grid-template-columns:1fr 1fr;gap:14px}
+ .common .vrow{flex-direction:column;gap:2px;font-size:.95rem}
+ .cells i{aspect-ratio:1;border-radius:3px}
+ .cells{gap:2px}
+ .baseline{min-height:0;font-size:.87rem}
+ .nav button{gap:6px}
+ .mark{display:block}
+ .nav{gap:0}
+ .word{gap:7px}
+ .nav .ico{height:19px;width:19px}
+ .action{flex:1}
+ .actions{gap:9px}
+ .action .ico{margin-left:1px}
+ .vote .name{font-size:1.01rem}
+ #board[data-stage="results"]{order:2}
+ #board[data-stage="results"] .cells{grid-template-columns:repeat(9,minmax(0,1fr))}
+ #board[data-stage="results"] .cells i{aspect-ratio:2.6}
+ #board[data-stage="results"] .cells .red{background:radial-gradient(circle,#fff1c7 0 10%,transparent 12%),#ea3d23}
+ .actions .linebtn{flex:auto}
+ .proof .baseline{font-size:.94rem}
+ .vote{padding:12px 0}
+ .dcontent{padding:18px 20px}
+}
+@media(max-width:575px){
+ .word{font-size:21px;gap:7px}
+ .word svg{width:36px}
+ .nav button{padding:6px 10px}
+ .nav .wide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body>footer{font-size:.82rem;flex-wrap:wrap;gap:0}
+ .steps{width:27%}
+ header{min-height:61px;padding:7px 0}
+ main{padding-top:17px}
+ h1{font-size:clamp(28px,7.6vw,34px)}
+ .stage{font-size:.87rem;gap:6px}
+ .tin .chip{margin-top:5px;font-size:.8rem;min-height:1.15rem}
+ .table{gap:12px;padding:17px 15px 20px}
+ .legend{font-size:.82rem;gap:9px 15px}
+ .caption{font-size:.86rem;gap:6px}
+ .caption .coin{display:none}
+ .caption b{font-size:1.13em}
+ .dock{gap:8px;margin-top:8px}
+ .dock button{font-size:.83rem}
+ .dock .coin{width:15px;height:15px}
+ .options{gap:8px}
+ .pick{padding:10px 5px;font-size:.96rem}
+ .mark{display:none}
+ .pick:has(:checked){border-bottom-width:2px;padding-bottom:9px}
+ .votes .pick:has(:checked){padding-bottom:7px}
+ .common .vrow{font-size:.91rem}
+ .replay button{padding:9px 8px;min-width:92px}
+ .titlebar{padding:10px 14px 10px 18px}
+ .titlebar h2{font-size:1.35rem}
+ .textbtn{font-size:.95rem}
+ .actions .action{flex:1 1 170px}
+}
+@media(max-width:410px){
+ .nav button{padding-inline:8px;min-width:41px}
+ .dock button{flex-direction:column}
+ .pair{gap:10px}
+ .caption{font-size:.83rem}
+ .vote .name{font-size:.94rem}
+ .vote .meta{font-size:.83rem}
+ .votes .pick{min-width:40px}
+ .table{padding-inline:14px}
+ .common .vrow{font-size:.85rem}
+}
+@media(max-width:355px){
+ .nav{flex-wrap:nowrap}.nav button{min-width:40px;padding-inline:5px}.word{font-size:17px;gap:3px}.word svg{width:25px}header{gap:4px}
+ .word svg{width:24px}
+ .caption{font-size:.78rem}
+ .vote:has(.options){grid-template-columns:1fr}
+ .caption span{gap:3px}
+ .vote .meta{font-size:.84rem}
+ .common .vrow{font-size:.8rem}
+ .tin .chip{font-size:.74rem}
+}
+@media(forced-colors:active){
+ .pick:has(:checked),button[aria-pressed="true"]{outline:3px solid Highlight;outline-offset:-3px}
+ .cells i,.coin,svg.model{forced-color-adjust:none}
+ .action,button{border:1px solid ButtonText}
+}
+@page{size:auto;margin:13mm 15mm}
+@media print{
+ :root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#aaa;--primary:#141e47;--red:#000;--green:#132414;--warn:#26241c;font-size:10.5pt;background:white;color:black}
+ body{overflow:visible!important;min-height:0}
+ header,main,dialog,dialog[open],dialog::backdrop,body>footer,#announcer{display:none!important}
+ #paperOnly{display:block!important;line-height:1.35}
+ #paperOnly p,#paperOnly div{max-width:none}
+ #paperOnly h2{font-size:18pt;border-bottom:2px solid #222;padding-bottom:8pt;line-height:1.25;margin-bottom:10pt}
+ #paperOnly h3{font-size:12pt;margin:10pt 0 4pt}
+ #paperOnly article{break-inside:avoid;margin-bottom:10pt}
+ #paperOnly .written{font-size:11pt}
+ #paperOnly .writein{height:17pt;border-bottom:1px solid #777}
+ table{border-collapse:collapse;width:100%;margin:10pt 0;font-size:10pt;color:#111}
+ th,td{border:1px solid #888;padding:4pt;text-align:left}
+ #paperOnly .fine{margin-top:12pt}
+}
+</style>
+</head>
+<body>
+<header id="bar"></header>
+<main id="lesson">
+<div id="intro"></div>
+<section id="board" aria-label="Model"></section>
+<section id="question" aria-labelledby="heading">
+ <form id="controls" autocomplete="off" novalidate></form>
+ <p id="notice" role="alert"></p>
+ <div class="actions" id="actions"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<div id="announcer" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="guide" aria-labelledby="dtitle"></dialog>
+<div id="paperOnly"></div>
+<noscript>Open One More Dot with JavaScript enabled in a browser. Abre One More Dot en un navegador con JavaScript.</noscript>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=(en,es)=>spanish?es:en;
+let spanish=false;
+const start=[[4,2],[3,2]];
+const choices=['AR','AB','BR','BB'];
+const blends=[[[6,3],[4,2]],[[4,3],[5,4]]];
+const add=key=>start.map(([r,b],i)=>[r+Number(key==='AB'[i]+'R'),b+Number(key==='AB'[i]+'B')]);
+const votes=([[r,b],[s,c]])=>[r-s,(r-b)-(s-c),r*(s+c)-s*(r+b)].map(x=>x>0?'A':x<0?'B':'T');
+const split=key=>new Set(votes(add(key))).size===3;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function scale([[r,b],[s,c]]){
+ const d=(r+b)*(s+c)/gcd(r+b,s+c);
+ return [d,r*d/(r+b),s*d/(s+c)];
+}
+const fresh=()=>({pick:'',note:'',unsure:false});
+const initial=()=>({view:'first',first:fresh(),move:'',forecasts:['','',''],log:[],peek:false,helped:false,keySeen:false,exampleBeforeSplit:false,replaced:false,before:false,trans:[fresh(),fresh()]});
+let st=initial();
+const k=()=>st.view==='secondMix'?1:0;
+const isMix=()=>['firstMix','secondMix'].includes(st.view);
+const response=()=>isMix()?st.trans[k()]:st.first;
+const choiceName=(v,mix=false)=>v==='T'?(mix?tr('Same strength','Iguales'):tr('Same chance','Iguales')):(mix?tr('Mix ','Mezcla '):tr('Tin ','Lata '))+v;
+const voteName=v=>v==='T'?tr('Tie','Empate'):v;
+const ruleNames=()=>[tr('Count reds','Cantidad de rojas'),tr('Reds minus blues','Rojas menos azules'),tr('Red share','Proporción de rojas')];
+const ruleHelp=()=>[tr('More red dots wins.','Gana la que tenga más rojas.'),tr('The bigger difference wins.','Gana la diferencia mayor.'),tr('Compare red dots out of all dots.','Compara las rojas con el total de cada lata.')];
+const actionName=m=>tr('One '+(m[1]==='R'?'red':'blue')+' in '+m[0],'Una '+(m[1]==='R'?'roja':'azul')+' en '+m[0]);
+const isBuild=()=>st.view==='build';
+const icon=(name)=>{
+ const paths={
+ next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ book:'<path d="M12 6C9 4 6 4 2 5v14q5-1.8 10 1 5-2.8 10-1V5q-6-1.7-10 1v14"/>',
+ undo:'<path d="M3 4v6h6M3.6 10a8.7 8.7 0 1 1 1.3 7"/>',
+ print:'<path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/>',
+ close:'<path d="m5 5 14 14M5 19 19 5"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ bulb:'<path d="M9 19h6M10 22h4M8 16q0-1.8-1.7-3.3a7.1 7.1 0 1 1 11.4 0Q16 14.2 16 16Z"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ eye:'<path d="M2 12C7 3 17 3 22 12 17 21 7 21 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ equal:'<path d="M5 9h14M5 15h14"/>'
+ };
+ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
+};
+const logo='<svg viewBox="0 0 50 43" width="50" height="43" aria-hidden="true"><defs><pattern id="logoHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(39)"><rect width="6" height="6" fill="#244fc8"/><path d="M1 0v6" stroke="#f3f4ff" stroke-width="2"/></pattern></defs><circle cx="31.5" cy="25" r="16.4" fill="url(#logoHatch)" stroke="#163bb1" stroke-width="2"/><circle cx="17.5" cy="17.5" r="16.7" fill="#db3d26" stroke="var(--bg)" stroke-width="2.8"/><circle cx="17.5" cy="17.5" r="4.5" fill="#fff5d7"/></svg>';
+function btn(key,content,klass='',other=''){return '<button type="button" class="'+klass+'" data-action="'+key+'" '+other+'>'+content+'</button>'}
+function bar(){
+ $('bar').innerHTML='<div class="word">'+logo+'One More Dot</div><nav class="nav" aria-label="'+tr('Lesson tools','Herramientas')+'">'+
+ btn('guide',icon('book')+'<span class="wide">'+tr('Teacher guide','Guía docente')+'</span>','','title="'+tr('Teacher guide','Guía docente')+'"')+
+ btn('lang',tr('ES','EN'),'','lang="'+tr('es','en')+'" aria-label="'+tr('Cambiar a español','Switch to English')+'" title="'+tr('Español','English')+'"')+
+ btn('reset',icon('undo')+'<span class="wide">'+tr('Restart','Reiniciar')+'</span>','','title="'+tr('Restart','Reiniciar')+'"')+'</nav>';
+ $('foot').innerHTML='<span class="row">'+icon('lock')+tr('Answers stay in this tab.','Las respuestas se quedan en esta pestaña.')+'</span>'+btn('sheet',icon('print')+tr('Classroom sheets','Hojas para clase'),'textbtn');
+}
+const coin=c=>'<i aria-hidden="true" class="coin '+c+'"></i>';
+const legend=(mix=false)=>'<div class="legend"><span class="row">'+coin('red')+(mix?tr('Syrup','Jarabe'):tr('Red · dotted','Roja · punto'))+'</span><span class="row">'+coin('blue')+(mix?tr('Water','Agua'):tr('Blue · striped','Azul · rayas'))+'</span></div>';
+function paint(id,type,stops,orient=''){
+ return '<'+type+' id="'+id+'" '+orient+'>'+stops.map(([p,c])=>'<stop offset="'+p+'%" stop-color="'+c+'"/>').join('')+'</'+type+'>';
+}
+function tin(i,items,extra,animate){
+ const id='t'+i, letter='AB'[i],rg='radialGradient',lg='linearGradient',ref=name=>'url(#'+id+name+')';
+ const [r,b]=items;
+ const defs=paint(id+'rim',lg,[[0,'#fbfbf6'],[14,'#acbfc9'],[30,'#e5e7dd'],[50,'#fffcf2'],[70,'#9aaab2'],[88,'#dee7eb'],[100,'#879dab']],'x1="15%" y1="10%" x2="81%" y2="94%"')+
+ paint(id+'inner',rg,[[0,'#fff9e8'],[69,'#fff8e6'],[90,'#f1e5c9'],[100,'#bdafa0']],'cx=".54" cy=".55" r=".55"')+
+ paint(id+'red',rg,[[0,'#ff7953'],[62,'#f4492a'],[98,'#ce2a16']],'cx=".31" cy=".21" r=".87"')+
+ paint(id+'blue',rg,[[0,'#4c83ff'],[60,'#2359da'],[100,'#1438b1']],'cx=".27" cy=".15" r=".91"')+
+ '<pattern id="'+id+'str" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(39)"><path d="M0 0V8" stroke="#ecf5ff" stroke-width="5"/></pattern>'+
+ '<filter id="'+id+'sh" x="-35%" y="-25%" width="175%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter>';
+ function piece(x,y,type,angle,latest=false){
+   const red=type==='R',base=red?'#a12216':'#102991';
+   return '<g transform="translate('+x+' '+y+')"><g class="'+(latest&&animate?'fall':'')+'">'+
+   (latest?'<circle r="35" fill="none" stroke="#182840" stroke-width="2.5" stroke-dasharray="5 4"/>':'')+
+   '<circle cy="5" cx="1" r="29" fill="#633e22" opacity=".36" filter="'+ref('sh')+'"/>'+
+   '<circle cy="3.5" r="29.5" fill="'+base+'"/><circle r="29.5" fill="'+ref(red?'red':'blue')+'"/>'+
+   '<circle cy="-0.4" r="27.8" fill="none" stroke="#fff9d5" stroke-opacity=".28" stroke-width="1.3"/>'+
+   (red?'<circle r="7.8" cy="1" fill="#a03525"/><circle r="7.8" fill="#fff4d4"/>':'<circle transform="rotate('+angle+')" r="23.7" fill="'+ref('str')+'"/>')+
+   '<path d="M-22 -15Q-11 -30 8 -25" stroke="#fff" stroke-linecap="round" stroke-width="1.6" opacity=".32" fill="none"/></g></g>';
+ }
+ const spots=i===0?[[5,-74,'R'],[66,-31,'B',5],[58,44,'R'],[-12,72,'R'],[-70,24,'B',-7],[-58,-46,'R']]:[[-23,-68,'B',-12],[51,-50,'R'],[64,34,'R'],[-13,72,'B',10],[-69,0,'R']];
+ return '<svg class="model" viewBox="0 0 260 262" aria-hidden="true" focusable="false"><defs>'+defs+'</defs><g transform="translate(130 128)">'+
+ '<circle cy="6" r="119" fill="#132753" opacity=".86"/><circle cy="3" r="119" fill="#8c9da4"/><circle r="119" fill="'+ref('rim')+'" stroke="#eeefe8" stroke-width="1.6"/>'+
+ '<circle r="116" stroke="#5a6c78" stroke-opacity=".55" fill="none"/><circle r="112" fill="#7b827d" stroke="#f9f5ef" stroke-width="1.4"/><circle r="109" fill="'+ref('inner')+'" stroke="#5d5951" stroke-opacity=".36"/>'+
+ '<path d="M-100 27a104 104 0 0 0 197 10" fill="none" stroke="white" opacity=".51" stroke-width="3"/>'+
+ spots.map(p=>piece(...p)).join('')+(extra?piece(0,0,extra,0,true):'')+'</g></svg>';
+}
+function tins(animate=false){
+ const canChange=isBuild(),move=st.view==='first'?'':st.move,vals=add(move);
+ return '<div class="table">'+legend()+'<div class="pair">'+vals.map(([r,b],i)=>{
+   const a='AB'[i],extra=move[0]===a?move[1]:'';
+   const options=['R','B'].map((c,j)=>btn('put-'+a+c,coin(j?'blue':'red')+(j?tr('Blue','Azul'):tr('Red','Roja')),'','aria-pressed="'+(extra===c)+'" aria-label="'+tr('Add one '+(j?'blue':'red')+' to tin '+a,'Añadir una '+(j?'azul':'roja')+' a la lata '+a)+'"')).join('');
+   return '<figure class="tin"><div class="tinname">'+choiceName(a)+'</div>'+tin(i,[r,b],extra,animate)+'<figcaption class="caption"><span>'+coin('red')+'<b>'+r+'</b> '+tr('red','rojas')+'</span><span>'+coin('blue')+'<b>'+b+'</b> '+tr('blue','azules')+'</span></figcaption>'+
+   (canChange?'<div class="dock">'+options+'</div>':'')+
+   (move?'<div class="chip">'+(extra?'+1 '+(extra==='R'?tr('red','roja'):tr('blue','azul')):tr('Unchanged','Sin cambios'))+'</div>':'')+'</figure>'
+ }).join('')+'</div><div class="baseline">'+(canChange?(move?tr('Pick a different button to move or replace the extra dot.','Elige otro botón para cambiar la ficha extra de lugar o de color.'):tr('Add just one dot using the buttons under a tin.','Añade una sola ficha con los botones de una lata.')):move?tr('The dashed ring marks your extra dot.','El círculo punteado señala tu ficha extra.'):tr('Each dot has the same chance within its tin.','Dentro de una lata, todas las fichas tienen la misma probabilidad de salir.'))+'</div></div>';
+}
+function mixtures(n){
+ const contents=blends[n];
+ return '<div class="table">'+legend(true)+'<div class="pair">'+contents.map(([r,b],i)=>{
+  const id='sp'+i,ml=r+b;
+  const pours=Array.from({length:ml},(_,j)=>{
+    const x=30+50*(j%3),y=163-57*Math.floor(j/3),isRed=j<r;
+    return '<g transform="translate('+x+' '+y+')"><path d="M-20 -16v29q0 10 20 10t20-10v-29" fill="'+(isRed?'#b72d1b':'#1435a3')+'" stroke="#fff4df" stroke-width="2"/><ellipse cy="-16" rx="20" ry="7" stroke="#fff4df" stroke-width="2" fill="'+(isRed?'#ff704b':'#789fff')+'"/><path d="M-18 0q16 9 36 0v10q-18 10-36 0Z" fill="'+(isRed?'#d8412e':'url(#'+id+')')+'"/>'+(isRed?'<circle cy="7" r="5.6" fill="#fff2c9"/>':'')+'</g>';
+  }).join('');
+  return '<figure class="tin"><div class="tinname">'+choiceName('AB'[i],true)+'</div><svg class="model" viewBox="0 0 160 211" aria-hidden="true"><defs><pattern id="'+id+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(41)"><path d="M0 0V6" stroke="white" stroke-width="4"/></pattern></defs>'+pours+'<path d="M5 194h150" stroke="#b7cdff" stroke-linecap="round" stroke-width="2"/></svg>'+
+  '<figcaption class="caption"><span><b>'+r+'</b> '+tr('syrup','jarabe')+'</span><span><b>'+b+'</b> '+tr('water','agua')+'</span></figcaption></figure>'
+ }).join('')+'</div><div class="baseline">'+tr('Every scoop holds the same amount. Both mixes use the same syrup.','Todos los vasos tienen la misma medida. Las dos mezclas llevan el mismo jarabe.')+'</div></div>';
+}
+
+function proof(){
+ const vals=st.before?start:add(st.move),[d,a,b]=scale(vals),cols=d/5;
+ const controls=btn('before',tr('Before','Antes'),'','aria-pressed="'+st.before+'"')+btn('after',tr('After','Después'),'','aria-pressed="'+!st.before+'"');
+ const grids=vals.map(([r,o],i)=>{
+   const total=r+o,top=i?b:a;
+   const cells=Array.from({length:d},(_,j)=>'<i class="'+(j<top?'red':'blue')+(j>=Math.min(a,b)&&j<Math.max(a,b)&&j<top?' extra':'')+'"></i>').join('');
+   return '<div class="common"><div class="vrow"><span>'+choiceName('AB'[i])+'</span><span class="math">'+r+'/'+total+' = '+top+'/'+d+'</span></div><div aria-hidden="true" class="cells" style="--cols:'+cols+'">'+cells+'</div></div>';
+ }).join('');
+ return '<div class="table proof"><div class="replay">'+controls+'</div><div class="grids">'+grids+'</div><div class="baseline">'+(st.before?tr('A leads by two equal parts out of 30.','A gana por dos partes iguales de 30.'):tr('B leads by just one equal part out of 35.','B gana por solo una parte de 35.'))+'</div></div>';
+}
+function answerBoard(){
+ return '<div class="table proof"><div class="legend">'+tr('Syrup in equal parts','Jarabe en partes iguales')+'</div>'+blends.map((blend,j)=>{
+   const [d,a,b]=scale(blend);
+   return '<div class="common"><h3>'+tr('Mix test ','Prueba de mezcla ')+(j+1)+'</h3>'+blend.map(([r,w],i)=>{
+     const top=i?b:a;
+     return '<div class="vrow"><b>'+choiceName('AB'[i],true)+'</b><span class="math">'+r+'/'+(r+w)+' = '+top+'/'+d+'</span></div><div class="cells" aria-hidden="true" style="--cols:'+Math.min(d,21)+'">'+Array.from({length:d},(_,k)=>'<i class="'+(k<top?'red':'blue')+(k<top&&k>=Math.min(a,b)?' extra':'')+'"></i>').join('')+'</div>';
+   }).join('')+'</div>';
+ }).join('')+'<div class="baseline">'+tr('Each grid represents one whole mix.','En cada prueba las dos cuadrículas representan una mezcla completa cada una.')+'</div></div>';
+}
+function setBoard(animate=false){
+ const s=st.view;
+ $('board').innerHTML=isMix()?mixtures(k()):s==='proof'?proof():s==='recap'?answerBoard():tins(animate);
+ $('board').dataset.stage=s==='recap'?'results':s;
+ $('board').setAttribute('aria-label',isMix()?tr('Equal scoops','Medidas iguales'):s==='proof'||s==='recap'?tr('Fractions drawn to scale','Fracciones a escala'):tr('Contents of the two tins','Contenido de las dos latas'));
+}
+function stage(step,name,title,lead){
+ const marks=[1,2,3,4,5].map(i=>'<i class="'+(i<=step?'done':'')+'"></i>').join('');
+ $('intro').innerHTML='<div class="stage"><span>'+step+' '+tr('of','de')+' 5 &nbsp;·&nbsp; '+name+'</span><div class="steps" aria-hidden="true">'+marks+'</div></div><h1 id="heading" tabindex="-1">'+title+'</h1><p class="lead">'+lead+'</p>';
+}
+function options(name,label,current,kind='tin'){
+ const small=kind==='vote';
+ return '<fieldset id="fs-'+name+'" '+(small&&!st.move?'disabled':'')+'><legend class="'+(small?'sr':'')+'">'+label+'</legend><div class="options '+(small?'votes':'')+'">'+['A','B','T'].map(v=>'<label class="pick"><input type="radio" name="'+name+'" id="'+name+v+'" value="'+v+'" '+(v===current?'checked':'')+'><i class="mark" aria-hidden="true"></i>'+(small?(v==='T'?'<span aria-hidden="true">=</span><span class="sr">'+tr('Tie','Empate')+'</span>':v):choiceName(v,kind==='mix'))+'</label>').join('')+'</div></fieldset>';
+}
+function why(answer){
+ return '<div><label class="label" for="why">'+tr('What made you choose?','¿Qué te hizo elegir esa respuesta?')+'</label>'+
+ '<textarea id="why" rows="2" maxlength="280" autocomplete="off" spellcheck="false" aria-describedby="whyNote" placeholder="'+tr('Write one short reason…','Explica tu idea en una frase…')+'" '+(answer.unsure?'disabled':'')+'>'+esc(answer.note)+'</textarea>'+
+ '<div id="whyNote" class="fieldnote">'+tr('Leave out names and personal details.','Evita nombres y datos personales.')+'</div><label class="skip"><input type="checkbox" id="skip" '+(answer.unsure?'checked':'')+'>'+tr('I’m not sure how to explain it yet.','Aún no sé cómo explicarlo.')+'</label></div>';
+}
+function renderPick(){
+ let i=k(),mix=isMix();
+ if(!mix)stage(1,tr('First pick','Primera elección'),tr('Which tin gives you a better chance of red?','¿En qué lata es más probable sacar una roja?'),tr('Mix the dots in each tin. Choose one tin and take a single dot without looking.','Imagina que revuelves las fichas de cada lata. Elige una lata y saca una sola ficha sin mirar.'));
+ else stage(4,tr('Mix ','Mezcla ')+(i+1)+'/2',tr('Which mix has a stronger syrup flavor?','¿Qué mezcla tiene más concentración de jarabe?'),i?tr('Compare these new recipes. Your first answer is saved. You will see both results together.','Compara estas nuevas recetas. Tu primera respuesta está guardada. Verás los dos resultados juntos.'):tr('Imagine stirring both drinks until the syrup is evenly mixed. You’ll try two comparisons before seeing the answers.','Imagina que el jarabe se ha mezclado por completo con el agua. Resuelve las dos pruebas antes de ver las respuestas.'));
+ const now=response();
+ $('controls').innerHTML=options('pick',mix?tr('Choose the stronger mix.','Elige la más concentrada.'):tr('Make your prediction.','Haz tu predicción.'),now.pick,mix?'mix':'tin')+why(now);
+ $('actions').innerHTML=btn('commit',(mix?(i?tr('Compare my answers','Comparar mis respuestas'):tr('Save and try the next mix','Guardar y probar la otra mezcla')):tr('Test my idea','Probar mi idea'))+icon('next'),'action');
+}
+function renderBuild(){
+ const had=st.log.length>0;
+ stage(2,tr('One change','Un cambio'),tr('Can you make all three rules disagree?','¿Puedes hacer que las tres reglas discrepen?'),
+ (had?'':tr('Your choice was ','Tu elección fue ')+esc(choiceName(st.first.pick))+'. ')+tr('At the start, all three rules pick A. Add one dot so that one rule picks A, another picks B and the third gives a tie.','Al inicio, las tres reglas eligen A. Añade una ficha para que una regla elija A, otra elija B y la tercera marque empate.'));
+ $('controls').innerHTML='<div><p class="label" id="votePrompt">'+(!st.move?tr('First, add a dot. Then predict all three votes.','Primero añade una ficha. Luego predice los tres votos.'):st.replaced?tr('New dot, new predictions. The old votes were cleared.','Cambiaste de ficha. Se borraron los votos anteriores. Vuelve a predecir.'):tr('Predict each vote after your change.','Predice cada voto tras el cambio.'))+'</p><p class="meta">'+tr('A and B are tins. Use = for a tie.','A y B son las latas. Usa = para un empate.')+'</p></div>'+
+ '<div class="rulegrid">'+ruleNames().map((rule,j)=>'<div class="vote"><div><span class="name">'+rule+'</span><span class="meta">'+ruleHelp()[j]+'</span></div>'+options('forecast'+j,rule,st.forecasts[j],'vote')+'</div>').join('')+'</div>'+
+ (st.peek?'<div class="inset" role="status">'+tr('A blue dot changes the total while the red count stays put. Which tin would need a lower red share?','Una azul cambia el total y conserva la cantidad de rojas. ¿En qué lata debería bajar la proporción de rojas?')+'</div>':'');
+ $('actions').innerHTML=btn('check',tr('Check the votes','Comprobar votos')+icon('next'),'action')+(!st.peek?btn('hint',icon('bulb')+tr('Hint','Pista'),'textbtn'):'');
+}
+function factors(items,j){
+ const format=([r,b])=>j===0?String(r):j===1?r+' − '+b+' = '+(r-b):r+'/'+(r+b);
+ return 'A → '+format(items[0])+' &nbsp;·&nbsp; B → '+format(items[1]);
+}
+const summaryVotes=set=>set.map(voteName).join(' / ');
+function voteMatch(item){return item.guess.reduce((n,val,i)=>n+Number(val===item.actual[i]),0)}
+function renderVotes(){
+ const item=st.log[st.log.length-1],win=split(item.move),hits=voteMatch(item),allTie=item.actual.every(x=>x==='T');
+ stage(2,tr('Check the votes','Comprobar votos'),win?tr('Three rules. Three different answers.','Tres reglas. Tres respuestas distintas.'):allTie?tr('Every rule calls it a tie.','Las tres reglas dan empate.'):tr('All three still pick A.','Las tres siguen eligiendo A.'),
+  (win?tr('Your change separated the rules. ','Tu cambio separó las reglas. '):tr('Your change kept the votes together. ','Con tu cambio, los votos siguen coincidiendo. '))+
+  tr('You predicted '+hits+' of 3 votes.','Acertaste '+hits+' de 3 votos.'));
+ const hints=allTie?tr('Now the tins are identical. Try changing the number of blue dots while keeping the original red counts.','Ahora las latas son idénticas. Prueba a cambiar la cantidad de azules y conserva las rojas iniciales.'):tr('Try narrowing the gap in the second rule. Can the two differences become equal without making identical tins?','Prueba a acercar las diferencias de la segunda regla. ¿Puedes igualarlas sin que las latas sean idénticas?');
+ $('controls').innerHTML='<div class="rulegrid">'+ruleNames().map((rule,j)=>'<div class="vote"><div><h3>'+rule+'</h3><span class="meta math">'+factors(add(item.move),j)+'</span><span class="meta">'+tr('You predicted ','Tu predicción fue ')+voteName(item.guess[j])+'</span></div><span class="badge">'+voteName(item.actual[j])+'</span></div>').join('')+'</div><p class="inset '+(win?'success':'advice')+'">'+(win?tr('Only the red share answers the chance question. Find out how three reds can beat four.','La proporción de rojas responde la pregunta de probabilidad. Descubre cómo tres rojas pueden ganarles a cuatro.'):hints)+'</p>';
+ $('actions').innerHTML=win?btn('proof',tr('Show the proof','Ver la prueba')+icon('next'),'action'):btn('retry',tr('Try another change','Probar otro cambio')+icon('next'),'action');
+ if(!win&&st.log.length>=2)$('actions').innerHTML+=btn('assist',tr('Help me place it','Ayúdame a colocarla'),'linebtn');
+}
+function renderProof(){
+ stage(3,tr('Same-sized parts','Partes iguales'),st.before?tr('A started ahead.','A tenía ventaja.'):tr('How can three reds beat four?','¿Cómo ganan tres rojas frente a cuatro?'),
+ tr('Each grid is one whole tin. Red cells show its chance of red. The two grids use equal parts, so you can compare them directly.','Cada cuadrícula representa una lata completa. Las casillas rojas muestran la probabilidad de sacar una roja. Las dos cuadrículas usan partes iguales.'));
+ $('controls').innerHTML=st.before?
+ '<p>'+tr('Sixths and fifths both fit into 30 equal parts. Each sixth is five of those parts. Each fifth is six.','Los sextos y los quintos se pueden comparar usando 30 partes. Cada sexto ocupa cinco partes y cada quinto ocupa seis.')+'</p><p class="inset">'+tr('The original A had 20 red parts to B’s 18. All three rules happened to agree.','Al inicio, A tenía 20 partes rojas frente a 18 en B. Las tres reglas coincidían.')+'</p>':
+ '<p>'+tr('Split each seventh into five pieces and each fifth into seven. That makes 35 equal parts in each grid. Four sevenths fill 20 parts. Three fifths fill 21.','Divide cada séptimo en cinco y cada quinto en siete. Obtienes 35 partes iguales por cuadrícula. Cuatro séptimos llenan 20 y tres quintos llenan 21.')+'</p><p class="inset">'+tr('One extra blue in A made every red there less likely to be drawn. B stayed the same. The yellow outline marks the difference.','Una azul más en A redujo la probabilidad de sacar cada roja de esa lata. B se mantuvo igual. El contorno amarillo muestra la diferencia.')+'</p>';
+ $('actions').innerHTML=btn('mix',tr('Try it with drinks','Probar con bebidas')+icon('next'),'action')+btn('inspect',tr('See the votes again','Revisar los votos'),'textbtn');
+}
+
+function quoted(ans){
+ return '<p class="written">'+(ans.unsure?tr('No explanation yet.','Aún sin explicación.'):'“'+esc(ans.note.trim())+'”')+'</p>';
+}
+function finalComment(j){
+ if(j===0)return tr('Six of nine scoops and four of six scoops both reduce to two thirds. A makes more drink at the same strength.','Seis de nueve medidas y cuatro de seis equivalen a dos tercios. A rinde más bebida con la misma concentración.');
+ return tr('A is slightly stronger. It has 36 parts of syrup out of 63, while B has 35. Both recipes have one more scoop of syrup than water.','A está algo más concentrada. Tiene 36 partes de jarabe de 63, frente a 35 en B. En ambas recetas hay una medida más de jarabe que de agua.');
+}
+function recap(){
+ stage(5,tr('Review','Revisión'),tr('How did the totals matter?','¿Qué cambió al mirar el total?'),tr('Read your reasons next to the comparisons. Would you keep them or explain one differently?','Lee tus razones junto a cada comparación. ¿Las mantendrías o explicarías alguna de otra manera?'));
+ $('controls').innerHTML='<div class="recap">'+st.trans.map((ans,i)=>{
+  const expected=votes(blends[i])[2],same=ans.pick===expected;
+  return '<div class="block"><h3>'+tr('Mix test ','Prueba de mezcla ')+(i+1)+' · '+choiceName(expected,true)+'</h3><div class="outcome '+(same?'':'rethink')+'">'+icon(same?'check':'eye')+tr('You chose ','Elegiste ')+choiceName(ans.pick,true)+'</div>'+quoted(ans)+'<p>'+finalComment(i)+'</p></div>';
+ }).join('')+'</div><p class="inset">'+tr('Tell a partner why adding water can change the flavor even when the syrup stays the same.','Explícale a alguien por qué añadir agua cambia el sabor aunque haya la misma cantidad de jarabe.')+'</p>';
+ $('actions').innerHTML=btn('report',tr('View lesson record','Ver mi registro')+icon('next'),'action')+btn('reset',icon('undo')+tr('Start again','Empezar de nuevo'),'linebtn');
+}
+function table(head,body){
+ return '<table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map((cell,i)=>i===0?'<th scope="row">'+cell+'</th>':'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function slips(){
+ const first=st.log[0],last=st.log[st.log.length-1];
+ return '<article><h3>'+tr('First pick','Elección inicial')+'</h3><p>'+tr('A has 4 red and 2 blue. B has 3 red and 2 blue. Choice — ','A tiene 4 rojas y 2 azules. B tiene 3 rojas y 2 azules. Elección — ')+'<b>'+choiceName(st.first.pick)+'</b>.</p>'+quoted(st.first)+'<p>'+tr('A is more likely. Counting reds and subtracting blues also point to A, so the choice alone cannot identify a strategy.','En A hay mayor probabilidad. Contar rojas y restar azules también llevan a A. Elegir una lata no basta para identificar la estrategia.')+'</p></article>'+
+ '<article><h3>'+tr('Changing one dot','El cambio de una ficha')+'</h3><p>'+tr('Order of votes — ','Orden de votos — ')+ruleNames().join(' · ')+'.</p>'+
+ table([tr('Try','Intento'),tr('Change','Cambio'),tr('Prediction','Predicción'),tr('Rule outputs','Votos reales')],[first,...(last!==first?[last]:[])].map((it,i)=>[i?tr('Last','Último'):tr('First','Primero'),actionName(it.move),summaryVotes(it.guess),summaryVotes(it.actual)]))+
+ '<p>'+tr('Checked attempts — ','Intentos comprobados — ')+st.log.length+'. '+tr('Hint button used — ','Botón de pista usado — ')+(st.peek?tr('yes','sí'):'no')+'. '+tr('Guided placement — ','Colocación guiada — ')+(st.helped?tr('yes','sí'):'no')+'. '+tr('Key opened before review — ','Clave abierta antes de la revisión — ')+(st.keySeen?tr('yes','sí'):'no')+'. '+tr('Given example viewed before separating the rules — ','Ejemplo asignado visto antes de separar las reglas — ')+(st.exampleBeforeSplit?tr('yes','sí'):'no')+'.</p>'+
+ '<p>'+tr('First complete split on attempt ','Primera separación en el intento ')+st.log.length+'. '+tr('Predicting all three votes and separating them are different tasks.','Predecir los tres votos y separarlos son tareas distintas.')+'</p></article>'+
+ st.trans.map((ans,i)=>'<article><h3>'+tr('Mix test ','Prueba de mezcla ')+(i+1)+' · '+choiceName(ans.pick,true)+'</h3><p>'+recipe(i)+'</p>'+quoted(ans)+'<p><b>'+tr('Compare. ','Contrasta. ')+'</b>'+finalComment(i)+'</p></article>').join('')+
+ '<article><h3>'+tr('Question to ask next','Pregunta para continuar')+'</h3><p>'+nextQuestion()+'</p></article>'+
+ '<p class="fine">'+tr('This record captures choices and words. It does not assign a misconception or score written explanations.','Este registro recoge elecciones y palabras. No diagnostica errores ni califica las explicaciones.')+'</p>';
+}
+function nextQuestion(){
+ const tie=st.trans[0],diff=st.trans[1];
+ if(tie.pick!=='T')return tr('Draw two scoops of syrup with one of water. How many copies of that small batch make each drink in the first test?','Dibuja dos medidas de jarabe y una de agua. ¿Cuántas copias de ese grupo forman cada bebida de la primera prueba?');
+ if(diff.pick!=='A')return tr('In the second test each recipe has one more scoop of syrup than water. Does one extra scoop matter equally in a small drink and a large one?','En la segunda prueba cada receta lleva una medida más de jarabe que de agua. ¿Pesa igual esa medida en una bebida pequeña y en una grande?');
+ if([tie,diff].some(a=>a.unsure))return tr('Show the whole of one drink with a drawing. Which scoops belong in the bottom number of the fraction?','Representa una bebida completa en un dibujo. ¿Qué medidas van en el denominador de la fracción?');
+ return tr('Design two different recipes with the same strength. Add a scoop of syrup so one drink becomes stronger. Explain your move.','Diseña dos recetas distintas con igual concentración. Añade una medida de jarabe para que una quede más concentrada que la otra. Explica el cambio.');
+}
+function recipe(index){
+ return blends[index].map(([r,b],j)=>'AB'[j]+' — '+r+' '+tr('syrup','de jarabe')+' + '+b+' '+tr('water','de agua')).join('  ·  ')+'.';
+}
+function sheet(given=false){
+ const line='<div class="writein"></div>';
+ return '<article><h3>'+tr('1. Choose without looking','1. Elige sin mirar')+'</h3><p>'+tr('Tin A holds 4 red and 2 blue dots. Tin B holds 3 red and 2 blue dots. Each dot in a tin has the same chance of being drawn. Which tin gives you a better chance of red? Circle A, B or tie. Explain.','La lata A tiene 4 fichas rojas y 2 azules. B tiene 3 rojas y 2 azules. Cada ficha de la lata tiene la misma probabilidad de salir. ¿Dónde hay más probabilidad de sacar una roja? Encierra A, B o empate. Explica.')+'</p>'+line+line+'</article>'+
+ '<article><h3>'+tr('2. Add one dot','2. Añade una ficha')+'</h3><p>'+(given?tr('Add one blue dot to tin A. Predict how each rule will vote before you check. Use A, B or =.','Añade una ficha azul a la lata A. Predice qué votará cada regla antes de comprobar. Usa A, B o =.'):tr('Add one red or one blue dot to just one tin. Make the three rules give three different votes. Write your predictions before testing the rules. Use A, B or =.','Añade una roja o una azul a una sola lata. Haz que las reglas den tres votos distintos. Predice antes de comprobar. Usa A, B o =.'))+'</p><p>'+tr('My extra dot goes in _____. Its color is ________.','Mi ficha extra va en _____. Su color es ________.')+'</p>'+
+ table([tr('Rule','Regla'),tr('Prediction','Predicción'),tr('Show your work','Cálculo'),tr('Vote','Voto')],ruleNames().map(r=>[r,'','','']))+'</article>'+
+ '<article><h3>'+tr('3. Make a fair comparison','3. Compara en partes iguales')+'</h3><p>'+tr('Write both red shares as fractions with the same denominator. Which tin would you choose now and why?','Escribe ambas proporciones de rojas como fracciones con el mismo denominador. ¿Qué lata elegirías ahora? ¿Por qué?')+'</p>'+line+line+'</article>'+
+ '<article><h3>'+tr('4. Test two pairs of drinks','4. Prueba con bebidas')+'</h3><p>'+tr('Same syrup, equal-sized scoops. Which mix is stronger? Circle A, B or tie and explain each answer.','Mismo jarabe y medidas iguales. ¿Cuál queda más concentrada? Encierra A, B o empate y explica cada respuesta.')+'</p>'+
+ [0,1].map(i=>'<p><b>'+recipe(i)+'</b> &nbsp; A / B / =</p>'+line+line).join('')+'</article>'+
+ '<article><h3>'+tr('5. Explain it to a partner','5. Explícaselo a otra persona')+'</h3><p>'+tr('Why can a drink taste weaker even if it contains more syrup?','¿Por qué puede ser menos concentrada una bebida con más jarabe?')+'</p>'+line+'</article>';
+}
+function tomorrow(){
+ return '<article><h3>'+tr('Choose a box','Elige una caja')+'</h3><p>'+tr('You will take one ticket without looking. Each ticket in a box has the same chance of being drawn.','Sacarás un boleto sin mirar. Todos los boletos de cada caja tienen la misma probabilidad de salir.')+'</p>'+
+ table([tr('Box','Caja'),tr('Winning tickets','Boletos premiados'),tr('Total tickets','Total de boletos')],[['A','5','8'],['B','7','12']])+
+ '<p>'+tr('Which box gives a better chance of winning? Circle A, B or equal.','¿Qué caja da mayor probabilidad de ganar? Encierra A, B o iguales.')+'</p><p><b>A &nbsp; / &nbsp; B &nbsp; / &nbsp; =</b></p><p>'+tr('Explain with words, a drawing or a calculation. Work on your own.','Explica con palabras, un dibujo o una operación. Trabaja por tu cuenta.')+'</p>'+
+ '<div class="writein"></div>'.repeat(5)+'</article>';
+}
+function sheetsMenu(){
+ return '<div><p>'+tr('Choose one sheet to preview. For a fair comparison, give each pair just one version of the lesson. Allow equal time, then show the same grids. Collect answers individually.','Elige una hoja para verla. Para comparar, entrega una sola versión por pareja. Da el mismo tiempo y muestra las mismas cuadrículas. Recoge las respuestas por separado.')+'</p>'+
+ '<div class="sheets">'+[
+ ['blank',tr('Student challenge','Reto para estudiantes'),tr('Choose where to add one dot.','Decide dónde añadir una ficha.')],
+ ['given',tr('Given example','Ejemplo asignado'),tr('The teacher specifies the change.','El docente indica qué ficha añadir.')],
+ ['day',tr('Next-day question','Pregunta del día siguiente'),tr('A fresh question without hints or answers.','Un problema nuevo sin pistas ni respuestas.')]].map(([key,title,sub])=>btn('open-'+key,'<span><b>'+title+'</b><small>'+sub+'</small></span>'+icon('next'),'linebtn')).join('')+'</div>'+
+ '<div class="actions">'+btn('guide',icon('book')+tr('Teacher guide','Guía docente'),'linebtn')+btn('close',tr('Back to lesson','Volver a la actividad'),'textbtn')+'</div></div>';
+}
+function rubric(){
+ return '<p>'+tr('Use the same guide for both drink questions and again the next day. Mark the choice separately.','Aplica la misma guía a cada pregunta de bebidas y al ejercicio del día siguiente. Registra aparte la elección.')+'</p><ol start="0"><li>'+tr('Uses only a count or a difference.','Usa solo un conteo o una diferencia.')+'</li><li>'+tr('Mentions both totals but leaves the comparison unexplained.','Menciona ambos totales sin justificar la comparación.')+'</li><li>'+tr('Justifies the answer using equivalent batches, a common unit, or a correct diagram.','Justifica con grupos equivalentes, una unidad común o un diagrama correcto.')+'</li></ol><p>'+tr('Record blank, unclear or unobserved explanations separately. Never infer a strategy from the selected letter.','Separa los casos sin respuesta, poco claros o no observados. Evita deducir la estrategia solo por la letra elegida.')+'</p>';
+}
+function guideText(){
+ return '<h3>'+tr('A 10-minute lesson for ages 10–13','Una actividad de 10 minutos para edades de 10 a 13 años')+'</h3><p>'+tr('Use after students have met equivalent fractions. Work in pairs with one screen, or use a printed sheet and two sets of counters. Keep the answer key closed until students have predicted.','Úsala después de trabajar fracciones equivalentes. Las parejas pueden compartir pantalla o usar una hoja impresa y fichas. Mantén la clave cerrada hasta que el grupo haya hecho sus predicciones.')+'</p>'+
+ '<ol><li><b>'+tr('2 min. Ask first.','2 min. Pregunta inicial.')+'</b> '+tr('Each student chooses a tin and explains privately. Accept a sketch, an oral reason or uncertainty. Leave out personal details.','Cada estudiante elige una lata y explica en privado. Acepta un dibujo, una razón oral o una duda. Omite datos personales.')+'</li>'+
+ '<li><b>'+tr('4 min. Make the rules disagree.','4 min. Separa las reglas.')+'</b> '+tr('One partner proposes an extra dot. The other predicts all three votes. Ask which rule ignores blue dots. Compare the grids before and after.','Una persona propone la ficha y otra predice los tres votos. Pregunta qué regla ignora las azules. Compara las cuadrículas antes y después.')+'</li>'+
+ '<li><b>'+tr('4 min. Change contexts.','4 min. Cambia el contexto.')+'</b> '+tr('Have each student explain both mixes before discussing them. The record keeps the first and last checked predictions and whether the given example was viewed before solving. It disappears on reset or reload.','Pide que cada estudiante explique las dos mezclas antes de discutirlas. El registro conserva la primera y la última predicción comprobada e indica si se consultó el ejemplo antes de resolver. Se borra al reiniciar o recargar.')+'</li></ol>'+
+ '<h3>'+tr('What to listen for','Qué escuchar')+'</h3><p>'+tr('Look for a comparison with the whole or equal batches. Ask “What stays the same if you double everything?” A correct letter, a hint or a guessed move cannot establish understanding.','Busca una comparación con el total o con grupos equivalentes. Pregunta «¿Qué se conserva si duplicas todo?». Una letra acertada, una pista o un cambio al azar no demuestran comprensión.')+'</p>'+
+ '<h3>'+tr('Read each explanation separately','Valora cada explicación por separado')+'</h3>'+rubric()+
+ '<p>'+tr('Begin with a blank copy for each pair. On shared devices, use Restart between learners. No answer text is sent anywhere by the lesson.','Entrega una copia en blanco por pareja. En dispositivos compartidos, reinicia entre estudiantes. La actividad no envía respuestas.')+'</p>'+
+ '<details id="key"><summary>'+tr('Answer key and a new question','Clave y pregunta adicional')+'</summary><p>'+tr('At first, 4 > 3, 4 − 2 > 3 − 2 and 4/6 > 3/5. Adding blue to A gives A, tie and B. Adding red to B makes both tins identical. The other two moves leave all votes with A.','Al principio, 4 > 3, 4 − 2 > 3 − 2 y 4/6 > 3/5. Al añadir azul a A se obtiene A, empate y B. Una roja en B deja las latas idénticas. Las otras dos jugadas conservan los tres votos en A.')+'</p><p>'+finalComment(0)+'</p><p>'+finalComment(1)+'</p><p>'+tr('Next day, try two boxes of raffle tickets. Would you prefer 5 winners among 8 tickets or 7 among 12? Five eighths wins by one part in 24. Ask for a drawing or a calculation.','Al día siguiente, ofrece dos cajas de boletos. ¿Es mejor tener 5 premiados de 8 o 7 de 12? Cinco octavos gana por una parte de 24. Pide un dibujo o un cálculo.')+'</p></details>'+
+ '<div class="actions">'+btn('sheet',icon('print')+tr('Classroom sheets','Hojas para clase'),'action')+btn('close',tr('Back to lesson','Volver a la actividad'),'linebtn')+'</div>';
+}
+
+function displayRecord(){
+ popup(tr('Lesson record','Registro de la actividad'),slips()+'<div class="actions">'+btn('print',icon('print')+tr('Print record','Imprimir registro'),'action')+btn('close',tr('Close','Cerrar'),'linebtn')+'</div>');
+ preparePrint('record');
+}
+function popup(title,html){
+ preparePrint();
+ const d=$('guide');
+ d.innerHTML='<div class="titlebar"><h2 id="dtitle" tabindex="-1">'+title+'</h2>'+btn('close',icon('close'),'','aria-label="'+tr('Close window','Cerrar ventana')+'"')+'</div><div class="dcontent">'+html+'</div>';
+ if(!d.open)d.showModal();d.scrollTop=0;$('dtitle').focus({preventScroll:true});
+}
+function pageDoc(key){
+ const title=key==='record'?tr('Lesson record','Registro de la actividad'):key==='day'?tr('Next-day question','Pregunta del día siguiente'):key==='given'?tr('Given example','Ejemplo asignado'):tr('Student challenge','Reto para estudiantes');
+ return '<h2>One More Dot · '+title+'</h2>'+(key==='record'?slips():key==='day'?tomorrow():sheet(key==='given'));
+}
+function preparePrint(key='blank'){$('paperOnly').innerHTML=pageDoc(key)}
+function sheetPreview(key){
+ if(key==='given'&&!st.log.some(item=>split(item.move)))st.exampleBeforeSplit=true;
+ popup(tr('Print preview','Vista de impresión'),'<div class="tools">'+btn('print-'+key,icon('print')+tr('Print sheet','Imprimir hoja'),'action')+btn('sheet',tr('All sheets','Todas las hojas'),'linebtn')+'</div><div class="preview">'+pageDoc(key)+'</div>');
+ preparePrint(key);
+}
+function render(scroll=true){
+ bar();setBoard();
+ $('notice').textContent=''; $('announcer').textContent='';
+ switch(st.view){
+  case 'first':case 'firstMix':case 'secondMix':renderPick();break;
+  case 'build':renderBuild();break;
+  case 'votes':renderVotes();break;
+  case 'proof':renderProof();break;
+  case 'recap':recap();break;
+ }
+ preparePrint();
+ if(scroll){$('heading').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+}
+function go(view){st.view=view;render()}
+function issue(msg,element){
+ $('notice').textContent=msg;
+ if(element)element.focus();
+}
+function announce(msg){$('announcer').textContent=msg}
+function moveDot(val,assist=false){
+ if(!isBuild()||!choices.includes(val))return;
+ if(st.move===val)return;
+ st.replaced=st.forecasts.some(Boolean);
+ st.forecasts=['','',''];st.move=val;
+ if(assist)st.helped=true;
+ $('notice').textContent='';
+ setBoard(true);renderBuild();
+ const el=document.querySelector('[data-action="put-'+val+'"]');
+ if(el){el.focus({preventScroll:!assist});if(assist)el.scrollIntoView({block:'nearest'});}
+ const counts=add(val).map(([r,b],i)=>choiceName('AB'[i])+' '+r+tr(' red, ',' rojas, ')+b+tr(' blue',' azules')).join('. ');
+ announce(actionName(val)+'. '+counts+'. '+(st.replaced?tr('Previous votes cleared. Predict again.','Votos anteriores borrados. Predice de nuevo.'):tr('Predict all three votes.','Predice los tres votos.')));
+}
+$('controls').addEventListener('submit',e=>e.preventDefault());
+$('controls').addEventListener('input',e=>{
+ const t=e.target;
+ $('notice').textContent='';
+ if(t.id==='why')response().note=t.value;
+ if(t.id==='skip'){
+   const ans=response();ans.unsure=t.checked;
+   $('why').disabled=t.checked;
+ }
+ if(t.name==='pick')response().pick=t.value;
+ if(t.name.startsWith('forecast')){
+    st.forecasts[Number(t.name.slice(-1))]=t.value;
+    if(st.replaced){
+     st.replaced=false;
+     $('votePrompt').textContent=tr('Predict each vote after your change.','Predice cada voto tras el cambio.');
+     $('announcer').textContent='';
+    }
+ }
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button[data-action]');
+ if(!t)return;
+ const a=t.dataset.action;
+ if(a.startsWith('put-'))return moveDot(a.substring(4));
+ if(a.startsWith('open-'))return sheetPreview(a.slice(5));
+ if(a.startsWith('print-')){
+   preparePrint(a.slice(6));
+   window.print();
+   return;
+ }
+ switch(a){
+ case 'commit':{
+  const ans=response();
+  if(!ans.pick)return issue(tr('Choose A, B or the equal option first.','Elige A, B o la opción de igualdad.'),$('pickA'));
+  if(!ans.unsure&&!ans.note.trim())return issue(tr('Add one reason or mark that you are unsure.','Escribe una razón o marca que aún no estás seguro.'),$('why'));
+  if(ans.unsure)ans.note='';
+  go(st.view==='first'?'build':st.view==='firstMix'?'secondMix':'recap');break;
+ }
+ case 'check':{
+  if(!st.move)return issue(tr('Add one dot using a button under either tin.','Añade una ficha con un botón debajo de una lata.'),document.querySelector('[data-action="put-AR"]'));
+  const empty=st.forecasts.indexOf('');
+  if(empty>=0)return issue(tr('Pick a vote for each rule. Missing vote for ','Elige un voto para cada regla. Falta el de ')+ruleNames()[empty]+'.',$('forecast'+empty+'A'));
+  st.log.push({move:st.move,guess:st.forecasts.slice(),actual:votes(add(st.move))});go('votes');break;
+ }
+ case 'hint':st.peek=true;renderBuild();$('notice').textContent='';$('controls').lastElementChild.setAttribute('tabindex','-1');$('controls').lastElementChild.focus();break;
+ case 'retry':st.replaced=false;st.move='';st.forecasts=['','',''];go('build');break;
+ case 'assist':st.forecasts=['','',''];st.move='';go('build');moveDot(choices.find(split),true);break;
+ case 'proof':st.before=false;go('proof');break;
+ case 'before':case 'after':{
+   const before=a==='before';if(st.before===before)break;
+   st.before=before;setBoard();renderProof();
+   document.querySelector('[data-action="'+a+'"]').focus({preventScroll:true});
+   announce($('heading').textContent+' '+$('board').querySelector('.baseline').textContent);break;
+ }
+ case 'inspect':go('votes');break;
+ case 'mix':go('firstMix');break;
+ case 'lang':{
+   spanish=!spanish;document.documentElement.lang=spanish?'es':'en';render(false);
+   document.querySelector('[data-action="lang"]').focus({preventScroll:true});
+   announce(tr('English. Your answers are unchanged.','Español. Tus respuestas se conservan.'));break;
+ }
+ case 'guide':popup(tr('Teacher guide','Guía docente'),guideText());
+ $('key').addEventListener('toggle',e=>{if(e.currentTarget.open&&st.view!=='recap')st.keySeen=true});break;
+ case 'close':$('guide').close();break;
+ case 'reset':popup(tr('Start over?','¿Volver al inicio?'),'<p>'+tr('This will clear this lesson’s answers and predictions from the tab.','Se borrarán las respuestas y predicciones de esta actividad en la pestaña.')+'</p><div class="actions">'+btn('close',tr('Keep working','Seguir trabajando'),'linebtn')+btn('clear',tr('Clear and restart','Borrar y reiniciar'),'action')+'</div>');break;
+ case 'clear':$('guide').close();st=initial();render();break;
+ case 'report':displayRecord();break;
+ case 'sheet':popup(tr('Classroom sheets','Hojas para clase'),sheetsMenu());break;
+ case 'print':preparePrint('record');window.print();break;
+ }
+});
+$('guide').addEventListener('close',()=>{if(!$('guide').open){$('guide').replaceChildren();preparePrint();}});
+render(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+ONE MORE DOT     /     1.2.0
+EazyHood · ConstructEd 2026
+
+ENGLISH
+Extract the whole ZIP. Open teach.html with a current browser.
+For learners, give just one-more-dot.html or the sheets named in the guide.
+The teacher pages, video and keys show answers. Keep them off the projector.
+
+For a comparison using two paper versions, open one-more-dot-evaluacion.html
+before the lesson and select English. Randomly assign each pair page 2 or 3. Wait
+until after tomorrow’s check to show the digital lesson, workshop or video.
+For practice alone, start in one-more-dot.html.
+Keep the allocation key and scores separate. Save and verify them locally
+before leaving. Use codes, no names or personal information. The files are
+not encrypted. All included example answers and marks are invented.
+
+After the next-day check try taller/one-more-dot-crea.html. Choose EN.
+For paper materials, see taller/guide.en.md and one-more-dot-evaluacion.en.md.
+All three tools run offline. The YouTube video and web links require internet.
+
+ESPAÑOL
+Extrae el ZIP completo. Abre docentes.html en un navegador actual.
+Para el alumnado, entrega solo one-more-dot.html o las hojas que indica
+la guía. Las páginas docentes, el video y las claves desvelan las respuestas.
+Resérvalos para ti.
+
+Si vas a comparar los dos métodos en papel, abre one-more-dot-evaluacion.html
+antes de clase y sortea la página 2 o 3 por pareja. Reserva el video, la clase
+digital y el taller hasta después de la prueba de mañana. Para practicar sin
+comparar, abre one-more-dot.html y pulsa ES. Guarda por separado la clave
+de reparto y el registro. Verifica ambos archivos
+antes de salir. Usa códigos, sin nombres ni datos personales. Los archivos
+no están cifrados. Las respuestas y las notas de los ejemplos son ficticias.
+
+Tras la prueba del día siguiente, abre taller/one-more-dot-crea.html.
+Las guías de impresión están en taller/guia.es.md y one-more-dot-evaluacion.md.
+Las tres actividades funcionan sin internet. Los enlaces a la web y el video
+de YouTube requieren conexión.
+
+EazyHood · OpenAI Codex · One More Dot 1.1.0 · Notebook 1.0.0 · Workshop 1.0.0
+https://eazyhood.github.io/one-more-dot/teach.html

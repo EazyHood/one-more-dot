@@ -1,0 +1,33 @@
+ONE MORE DOT    /    CREA UN RETO    ·    1.0.0
+
+Abre one-more-dot-crea.html. Funciona en una sola pestaña sin servidor.
+Para entrar directamente en el taller, no necesitas instalar nada más.
+En un móvil, ábrelo como página web con JavaScript, fuera de la vista del ZIP.
+
+1. Decide qué jugadas dan una A, una B y un empate. Vuelve al inicio para cada una.
+2. Marca todas las que sirven o elige «Ninguna funciona». Pulsa «Comprobar mis jugadas».
+3. Elige una fila. Compara «Antes» y «Después». En móvil pulsa «Ver las cuentas».
+4. Usa «Diseñar otro reto». Una persona cambia las cantidades y comprueba su solución.
+   La otra recibe solo las cuatro cifras o una pantalla limpia con «Pasar este reto».
+5. Si quieres conservar tu comprobación, imprímela antes de pasar el reto o cerrar.
+
+Para la clase
+• Reparte retos.es.pdf o retos.en.pdf. Guarda claves.es.pdf y claves.en.pdf aparte.
+• Para diseñar sin pantalla, imprime inventar.es.pdf y corta por la línea discontinua.
+• La guía de quien enseña es guia.es.md o guide.en.md. Contiene respuestas.
+• En la carpeta clase está la actividad anterior y sus hojas. Si comparas los dos
+  métodos de la clase original, termina el control del día siguiente antes de abrir
+  este taller. Sin esa comparación, puedes empezar directamente con el taller.
+• No escribas nombres ni datos personales. El programa no guarda intentos.
+• La carpeta fuente sirve para reconstruir el taller y repetir los cálculos.
+
+ENGLISH
+Open one-more-dot-crea.html and choose EN. It runs offline in a single tab.
+Try all four changes independently. Mark every move that splits the votes or
+choose “None of these work”. Check your moves and select a row. On a phone choose
+“See the math”. Change the counts, check your new question and pass on the code.
+Save your review before handing over the screen or closing. Leave out names.
+Use retos.en.pdf for students. Cut inventar.en.pdf in half to create on paper. Keep claves.en.pdf and guide.en.md for the teacher.
+If you compare the two versions of the original lesson in clase, finish the
+next-day check before introducing this workshop. The folder fuente contains the
+source code and checks. There are no paid services or student accounts.
